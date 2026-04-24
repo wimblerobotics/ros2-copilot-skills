@@ -15,6 +15,11 @@ strategies, common failure modes, and working code examples — for a specific
 ROS 2 domain. Skills are loaded on-demand by the AI agent only when relevant
 to your current task.
 
+For search and discoverability, this repository also publishes a standard
+Markdown index at [docs/SKILLS-CATALOG.md](docs/SKILLS-CATALOG.md) so GitHub
+search can match ROS 2 skill names and descriptions from normal indexable
+paths.
+
 > **Target distributions:** ROS 2 **Jazzy** and **Rolling**
 
 ## Skill Categories
@@ -125,6 +130,23 @@ Some of the deepest skills in this library:
   is NOT.
 - **`inflation-layer/`** — The actual cost formula:
   `cost = 253 × exp(-cost_scaling_factor × (distance - inscribed_radius))`
+
+## GitHub Search Discoverability
+
+Some AI skill loaders read from special directories that may not surface well
+in GitHub search. To make these skills easy to find with queries like
+"ROS2 skills", "ROS 2 Copilot skills", "Nav2 tuning", and specific skill
+topics, this repository includes an indexable catalog:
+
+- **Search catalog:** [docs/SKILLS-CATALOG.md](docs/SKILLS-CATALOG.md)
+- **Scope:** one searchable entry per skill (name, aliases, description, link)
+- **Update flow:** regenerate the catalog whenever skills are added or renamed
+
+Regenerate the catalog:
+
+```bash
+./scripts/generate-skills-catalog.sh
+```
 
 ## Requirements
 
